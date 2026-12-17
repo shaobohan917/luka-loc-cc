@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luka — luka.loc.cc</title>
 <meta name="description" content="Luka's small corner of the internet. Claimed 16 December 2026, built to last a century.">
+<link rel="canonical" href="https://luka.loc.cc/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b16">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fd">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="luka.loc.cc">
+<meta property="og:title" content="Luka — luka.loc.cc">
+<meta property="og:description" content="Luka's small corner of the internet. Claimed 16 December 2026, built to last a century.">
+<meta property="og:url" content="https://luka.loc.cc/">
+<meta property="og:image" content="https://luka.loc.cc/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hi, I'm Luka. luka.loc.cc — established 2026, expires 2126.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Luka — luka.loc.cc">
+<meta name="twitter:description" content="Luka's small corner of the internet. Claimed 16 December 2026, built to last a century.">
+<meta name="twitter:image" content="https://luka.loc.cc/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"luka.loc.cc","url":"https://luka.loc.cc/","author":{"@type":"Person","name":"Luka","url":"https://github.com/shaobohan917"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%230b1020'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%237dd3fc' font-family='Georgia,serif'%3EL%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
@@ -179,7 +197,8 @@ footer .heart{color:#f472b6}
   var claimed=new Date('2026-12-16T21:03:00+08:00').getTime();
   var expiry=new Date('2126-12-16T21:03:00+08:00').getTime();
   var nowMs=Date.now();
-  document.getElementById('daysOld').textContent=Math.max(0,Math.floor((nowMs-claimed)/86400000)).toLocaleString('en-US');
+  var dayMs=86400000, shDay=function(t){return Math.floor((t+8*3600000)/dayMs);};
+  document.getElementById('daysOld').textContent=Math.max(0,shDay(nowMs)-shDay(claimed)).toLocaleString('en-US');
   document.getElementById('yearsLeft').textContent=Math.max(0,Math.floor((expiry-nowMs)/(365.25*86400000))).toLocaleString('en-US');
   document.getElementById('year').textContent=new Date().getFullYear();
   if('IntersectionObserver' in window){
